@@ -50,12 +50,12 @@ jobs:
             -d '{"text":"hello #world"}' | grep -q '"platforms"'
           curl -fsS http://127.0.0.1:8099/ | grep -q 'Social Post Preview'
       - name: Scan the image
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: social-post-preview:ci
-          severity: HIGH,CRITICAL
-          exit-code: "1"
-          ignore-unfixed: true
+        # The same Trivy invocation that was run by hand before the workflow
+        # existed, pinned to the image tag rather than to an action release.
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:0.77.0 image --quiet --exit-code 1 \
+            --severity HIGH,CRITICAL --ignore-unfixed social-post-preview:ci
       - name: Log in to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@v3
