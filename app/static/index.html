@@ -13,7 +13,7 @@
     <span class="brand-mark" aria-hidden="true"></span>
     <div>
       <h1>Social Post Preview</h1>
-      <p>Write once. See it before it is posted.</p>
+      <p>Upload the artwork and the caption. See it as the platform will.</p>
     </div>
   </div>
   <div class="topbar-meta" id="meta">
@@ -25,20 +25,22 @@
 
 <main class="layout">
   <section class="composer" aria-label="Compose">
-    <label class="field-label" for="post-text">Your post</label>
-    <textarea id="post-text" rows="10" spellcheck="true"
-      placeholder="What are you posting?&#10;&#10;Paste the finished text here — links, hashtags and all. Nothing leaves this container."></textarea>
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="media" accept="image/*,video/*" hidden>
+      <img class="drop-thumb" id="drop-thumb" alt="" hidden>
+      <span class="dropzone-title" id="drop-title">Drop an image or video, or choose a file</span>
+      <span class="dropzone-hint" id="drop-hint">Any shape — the platforms crop it, and this shows where.</span>
+    </label>
+    <div class="media-row">
+      <button type="button" class="ghost" id="clear-media" hidden>Remove media</button>
+      <span class="hint" id="media-hint"></span>
+    </div>
+
+    <label class="field-label" for="post-text">Caption</label>
+    <textarea id="post-text" rows="8" spellcheck="true"
+      placeholder="Paste the finished caption — links, hashtags and all. Nothing typed here leaves this container."></textarea>
 
     <div class="chips" id="chips" aria-live="polite"></div>
-
-    <div class="media-row">
-      <label class="file-button">
-        <input type="file" id="media" accept="image/*" hidden>
-        Add an image
-      </label>
-      <button type="button" class="ghost" id="clear-media" hidden>Remove image</button>
-      <span class="hint" id="media-hint">Images are drawn per platform's aspect ratio.</span>
-    </div>
 
     <details class="limits">
       <summary>Platform limits used here</summary>
@@ -46,10 +48,24 @@
       <p class="hint">Feed cut points are approximations: each app trims at a different place per surface.</p>
     </details>
 
-    <p class="privacy">Runs locally. No platform API is called, no link is fetched, nothing is stored.</p>
+    <p class="privacy">Runs locally: the file never leaves the browser, no platform API is called, nothing is stored.</p>
   </section>
 
-  <section class="previews" aria-label="Previews" id="previews" aria-live="polite"></section>
+  <section class="previews-wrap" aria-label="Previews">
+    <div class="previews-bar">
+      <div class="segmented" role="tablist" aria-label="Surface">
+        <button type="button" role="tab" id="tab-reels" aria-selected="true" data-surface="reels">Reels</button>
+        <button type="button" role="tab" id="tab-feed" aria-selected="false" data-surface="feed">Feed</button>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="guides" checked>
+        <span>Safe zones</span>
+      </label>
+      <span class="legend"><span class="sw sw-danger"></span>covered by the app<span class="sw sw-safe"></span>safe area</span>
+      <span class="hint" id="surface-hint">9:16 full screen, with the buttons and caption that sit on top of the media</span>
+    </div>
+    <div class="previews" id="previews" aria-live="polite"></div>
+  </section>
 </main>
 
 <template id="card-template">
@@ -66,7 +82,59 @@
     <div class="media"></div>
     <div class="card-foot">
       <span class="counter"></span>
-      <button type="button" class="ghost copy">Copy text</button>
+      <button type="button" class="ghost copy">Copy caption</button>
+    </div>
+    <ul class="notes"></ul>
+  </article>
+</template>
+
+<template id="reel-template">
+  <article class="card reel-card">
+    <div class="reel-frame">
+      <div class="reel-media"></div>
+      <div class="reel-chrome">
+        <div class="reel-top">
+          <span class="reel-wordmark">Reels</span>
+          <span class="reel-camera" aria-hidden="true"></span>
+        </div>
+        <div class="reel-rail" aria-hidden="true">
+          <div class="rail-item">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-8-4.9-8-10a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 20 11c0 5.1-8 10-8 10z"/></svg>
+            <span class="rail-count">1.2K</span>
+          </div>
+          <div class="rail-item">
+            <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V11a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
+            <span class="rail-count">18</span>
+          </div>
+          <div class="rail-item">
+            <svg viewBox="0 0 24 24"><path d="M22 3 2 10.5l8 3 3 8L22 3z"/></svg>
+            <span class="rail-count"></span>
+          </div>
+          <div class="rail-item">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+            <span class="rail-count"></span>
+          </div>
+          <div class="rail-disc" aria-hidden="true">♪</div>
+        </div>
+        <div class="reel-caption">
+          <div class="cap-user"><span class="cap-avatar"></span><span class="cap-handle"></span><span class="cap-follow">Follow</span></div>
+          <div class="cap-text"></div>
+          <div class="cap-audio">♫ Original audio · <span class="cap-owner"></span></div>
+        </div>
+        <div class="reel-progress"><span></span></div>
+      </div>
+      <div class="guides" hidden>
+        <div class="band band-top"><span>top 14% · 269 px</span></div>
+        <div class="band band-bottom"><span>bottom 35% · 672 px</span></div>
+        <div class="band band-left"></div>
+        <div class="band band-right"></div>
+        <div class="safe-box"><span>safe 950 × 979</span></div>
+      </div>
+      <span class="platform-tag reel-tag"></span>
+    </div>
+    <div class="card-foot">
+      <span class="counter"></span>
+      <button type="button" class="ghost copy">Copy caption</button>
     </div>
     <ul class="notes"></ul>
   </article>

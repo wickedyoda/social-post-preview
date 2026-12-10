@@ -28,16 +28,17 @@ class Platform:
     hashtag_max: int | None = None
     link_weight: int | None = None  # X counts every URL as a fixed length
     media: str = "landscape"        # how the feed crops an attached image
+    reels: bool = False             # the platform shows vertical full-screen video
 
 
 PLATFORMS: tuple[Platform, ...] = (
-    Platform("facebook", "Facebook", 63_206, 250),
-    Platform("instagram", "Instagram", 2_200, 125, hashtag_max=30, media="portrait"),
+    Platform("facebook", "Facebook", 63_206, 250, reels=True),
+    Platform("instagram", "Instagram", 2_200, 125, hashtag_max=30, media="portrait", reels=True),
     Platform("x", "X", 280, 280, link_weight=23),
     Platform("linkedin", "LinkedIn", 3_000, 210),
     Platform("threads", "Threads", 500, 500, media="portrait"),
     Platform("bluesky", "Bluesky", 300, 300, link_weight=24),
-    Platform("tiktok", "TikTok", 2_200, 150, hashtag_max=30, media="portrait"),
+    Platform("tiktok", "TikTok", 2_200, 150, hashtag_max=30, media="portrait", reels=True),
     Platform("mastodon", "Mastodon", 500, 500),
 )
 
@@ -140,6 +141,7 @@ def analyse(text: str, keys: Iterable[str] | None = None) -> dict:
                 "feedCut": platform.feed_cut,
                 "media": platform.media,
                 "linkWeight": platform.link_weight,
+                "reels": platform.reels,
                 "chars": used,
                 "remaining": platform.limit - used,
                 "over": used > platform.limit,

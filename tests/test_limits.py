@@ -66,6 +66,12 @@ def test_feed_cut_drives_the_seemore_marker():
     assert len(linkedin["feedText"]) < len(text)
 
 
+def test_reels_capable_platforms_are_marked():
+    result = analyse("hi")
+    reels = {p["key"] for p in result["platforms"] if p["reels"]}
+    assert reels == {"instagram", "facebook", "tiktok"}
+
+
 def test_empty_post_is_not_an_error():
     result = analyse("")
     assert result["chars"] == 0

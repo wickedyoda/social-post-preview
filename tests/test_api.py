@@ -26,6 +26,7 @@ def test_preview_returns_every_platform():
     assert body["chars"] == 11
     assert len(body["platforms"]) >= 6
     assert all("feedText" in p for p in body["platforms"])
+    assert any(p["reels"] for p in body["platforms"])
 
 
 def test_preview_can_be_narrowed():

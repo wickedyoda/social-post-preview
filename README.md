@@ -8,11 +8,36 @@ its feed cut ("See more"), and the warnings that matter at that length.
 
 ![Screenshot of the app](docs/screenshot.png)
 
+## Artwork, not just wording
+
+Drop an image or a video into the composer and every preview fills with it, cropped the way that
+platform crops it. The **Reels** tab shows a 9:16 full-screen frame with the controls that sit on
+top of the media — the action rail on the right, the handle and caption block at the bottom, the
+progress bar — because that is the part a Canva canvas cannot show you. The **Feed** tab shows the
+timeline card at each platform's own shape.
+
+**Safe zones** draws the published Meta spec over the frame: 14% clear at the top (269 px), 35% at
+the bottom (672 px) and 6% each side (65 px) on a 1080 × 1920 canvas, leaving a 950 × 979 area where
+text, logos and faces survive. The red bands are where the app's own buttons and caption will sit;
+the cyan box is what is left. A flyer whose headline reaches into the top band will be covered when
+it is posted, and now you can see that before publishing rather than after.
+
+Two honest limits:
+
+- **Video previews use a still frame** (about a second in). That is the frame a caption sits over,
+  and it keeps eight previews cheap; it is not a playback preview.
+- **The chrome is representative, not a screenshot.** Spacing and icon order follow the real
+  players, but a platform redesign will make it stale — the CSS is the only place to correct it.
+
+The file never leaves the browser: it is shown from an object URL, nothing is uploaded, encoded or
+stored, and there is no server-side media handling to attack.
+
 ## What it does and does not do
 
 It renders. It does not post.
 
 - No platform API is called, so there is nothing to authenticate, no app review, no rate limit.
+- Uploaded media is never transmitted; the preview is drawn in the browser from a local object URL.
 - No link is fetched — a pasted URL is shown as text, never resolved, so the container has no
   server-side request forgery surface and no egress requirement at run time.
 - Nothing is written to disk. Drafts live in the browser tab and disappear when it closes.
