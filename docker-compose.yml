@@ -1,0 +1,15 @@
+services:
+  preview:
+    build: .
+    image: ghcr.io/wickedyoda/social-post-preview:latest
+    container_name: social-post-preview
+    restart: unless-stopped
+    ports:
+      - "${PREVIEW_BIND:-127.0.0.1}:${PREVIEW_PORT:-8099}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

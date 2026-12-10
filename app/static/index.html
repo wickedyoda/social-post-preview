@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Post Preview</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='13' cy='16' r='5' fill='%23fff'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%23888'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Social Post Preview</h1>
+      <p>Write once. See it before it is posted.</p>
+    </div>
+  </div>
+  <div class="topbar-meta" id="meta">
+    <span id="meta-chars">0 characters</span>
+    <span class="dot" aria-hidden="true">·</span>
+    <span id="meta-words">0 words</span>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="composer" aria-label="Compose">
+    <label class="field-label" for="post-text">Your post</label>
+    <textarea id="post-text" rows="10" spellcheck="true"
+      placeholder="What are you posting?&#10;&#10;Paste the finished text here — links, hashtags and all. Nothing leaves this container."></textarea>
+
+    <div class="chips" id="chips" aria-live="polite"></div>
+
+    <div class="media-row">
+      <label class="file-button">
+        <input type="file" id="media" accept="image/*" hidden>
+        Add an image
+      </label>
+      <button type="button" class="ghost" id="clear-media" hidden>Remove image</button>
+      <span class="hint" id="media-hint">Images are drawn per platform's aspect ratio.</span>
+    </div>
+
+    <details class="limits">
+      <summary>Platform limits used here</summary>
+      <table id="limit-table"><tbody></tbody></table>
+      <p class="hint">Feed cut points are approximations: each app trims at a different place per surface.</p>
+    </details>
+
+    <p class="privacy">Runs locally. No platform API is called, no link is fetched, nothing is stored.</p>
+  </section>
+
+  <section class="previews" aria-label="Previews" id="previews" aria-live="polite"></section>
+</main>
+
+<template id="card-template">
+  <article class="card">
+    <div class="card-head">
+      <div class="avatar" aria-hidden="true"><span></span></div>
+      <div class="who">
+        <div class="line1"><span class="name"></span> <span class="badge"></span></div>
+        <div class="line2"></div>
+      </div>
+      <span class="platform-tag"></span>
+    </div>
+    <div class="body"></div>
+    <div class="media"></div>
+    <div class="card-foot">
+      <span class="counter"></span>
+      <button type="button" class="ghost copy">Copy text</button>
+    </div>
+    <ul class="notes"></ul>
+  </article>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
