@@ -43,6 +43,35 @@ const limitTable = document.querySelector("#limit-table tbody");
 const guidesBox = document.getElementById("guides");
 const surfaceHint = document.getElementById("surface-hint");
 
+const themeToggle = document.getElementById("theme-toggle");
+
+// The inline head script has already picked a theme; this keeps the button in
+// step with it and remembers the choice for next time.
+function paintTheme(mode) {
+  document.documentElement.dataset.theme = mode;
+  const dark = mode === "dark";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.querySelector(".theme-label").textContent = dark ? "Light" : "Dark";
+  themeToggle.title = dark ? "Switch to the light theme" : "Switch to the dark theme";
+}
+
+function chosenTheme() {
+  const current = document.documentElement.dataset.theme;
+  if (current === "dark" || current === "light") return current;
+  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+paintTheme(chosenTheme());
+themeToggle.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  paintTheme(next);
+  try {
+    localStorage.setItem("spp-theme", next);
+  } catch (error) {
+    /* private mode: the toggle still works for this visit */
+  }
+});
+
 const state = { media: null, surface: "reels", guides: true, data: null, limitsRendered: false };
 let timer = null;
 

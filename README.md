@@ -32,6 +32,14 @@ Two honest limits:
 The file never leaves the browser: it is shown from an object URL, nothing is uploaded, encoded or
 stored, and there is no server-side media handling to attack.
 
+## Light and dark
+
+The page follows the operating system's preference on first visit and remembers what you choose
+after that, with a toggle beside the statistics. The shell switches tokens — background, panels,
+fields, chips, buttons — and the platform cards switch to **each platform's own dark palette**,
+because a dark-mode Instagram card is black, a dark-mode Facebook card is `#242526`, and a preview
+that painted them all charcoal would be wrong about the thing it exists to show.
+
 ## What it does and does not do
 
 It renders. It does not post.
